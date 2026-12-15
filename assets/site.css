@@ -228,6 +228,17 @@ details[open] summary::after { content: "–"; }
 details p { padding: 0 0 14px; color: var(--muted); }
 details .btn { margin-top: 8px; }
 
+/* ---------- SEO blocks ---------- */
+picture { display: block; }
+.uses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.use { padding: 11px 13px; border-radius: 12px; background: var(--glass); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.use b { font-family: var(--fd); } .use span { font-size: .86rem; color: var(--muted); }
+.seo-note { padding: 18px 20px; margin-top: 12px; display: grid; gap: 8px; }
+.seo-note p { color: var(--muted); max-width: 95ch; } .seo-note b { color: var(--text); }
+.seo-note .links { font-weight: 700; }
+.sols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sol { padding: 18px 20px; } .sol h2 { font-size: 1.3rem; }
+
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--line); padding: 18px 0; margin-top: 20px; font-size: .9rem; color: var(--muted); background: color-mix(in srgb, var(--bg) 70%, transparent); }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -258,7 +269,8 @@ footer a { color: var(--muted); }
   .bill { top: 44px; }
   .hud.sale { left: 0; top: 0; } .hud.branch { right: 0; left: auto; bottom: 0; } .hud.kot { display: none; }
   .tabs { gap: 5px; } .tabs button { padding: 9px 10px; }
-  .specs, .shield { grid-template-columns: 1fr; }
+  .specs, .shield, .sols { grid-template-columns: 1fr; }
+  .uses { grid-template-columns: 1fr 1fr; }
   .tabpanel { padding: 14px; }
   .tabs button span { display: none; }
   .tabs button[aria-selected="true"] span { display: inline; }
