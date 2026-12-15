@@ -1,0 +1,12 @@
+{
+ "app": "fooddesk-pro",
+ "version": "1.10.0",
+ "file": "FoodDeskPro-1.10.0.exe",
+ "size": 95170560,
+ "sha256": "a9067a95b850980ffa2806890632dbb4c5a2f8c8f1f0339df9e29debcfafa35b",
+ "paid": false,
+ "notes": "Doosre shehar ki branches (P2P), branch-wise rates aur requests, sab branches ki reports main PC par",
+ "released": "2026-12-15",
+ "sig": "Se8oUcR1MzlBvJcHMHvUfG5aYq70CjoKCb5zZgsCAz3qAD6djiXnkYnbwf3cg55Mgf0O1jLU4O1CI8dCrjUxAQ",
+ "download": "https://github.com/fooddeskpro/fooddeskpro.github.io/releases/download/v1.10.0/FoodDeskPro.exe"
+}
