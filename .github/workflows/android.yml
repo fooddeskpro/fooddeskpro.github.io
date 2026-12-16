@@ -1,0 +1,42 @@
+name: android
+on:
+  push:
+    branches: [android-src]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: Build APK
+        run: gradle --no-daemon assembleRelease 2>&1 | tee /tmp/build.log
+      - name: Publish APK to branch apk-out
+        run: |
+          set -e
+          APK=app/build/outputs/apk/release/app-release-unsigned.apk
+          ls -la $APK
+          mkdir -p /tmp/out && cp $APK /tmp/out/FoodDeskPro-unsigned.apk
+          sha256sum /tmp/out/FoodDeskPro-unsigned.apk > /tmp/out/SHA256SUMS
+          echo "${GITHUB_SHA}" > /tmp/out/source.txt
+          cd /tmp/out
+          git init -q -b apk-out
+          git config user.name "fooddesk-build"; git config user.email "build@fooddeskpro.github.io"
+          git add . && git commit -qm "APK from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-out
+      - name: Build log on failure
+        if: failure()
+        run: |
+          mkdir -p /tmp/fail && cd /tmp/fail
+          echo "failed ${GITHUB_SHA}" > failed.txt
+          cp -r $GITHUB_WORKSPACE/app/build/reports . 2>/dev/null || true
+          tail -300 /tmp/build.log > build-log.txt 2>/dev/null || true
+          git init -q -b apk-out
+          git config user.name "fooddesk-build"; git config user.email "build@fooddeskpro.github.io"
+          git add . && git commit -qm "build failed ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-out
