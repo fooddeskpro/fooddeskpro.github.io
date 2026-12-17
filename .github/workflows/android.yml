@@ -22,8 +22,13 @@ jobs:
           for a in aarch64 arm x86_64; do python3 tools/termux_node.py $a app/src/main/jniLibs app/src/main/assets 2>&1 | tee -a /tmp/node-libs.log; done
           cp server/fooddesk.cjs app/src/main/assets/fooddesk.cjs
           du -sh app/src/main/jniLibs/* app/src/main/assets/* | tee -a /tmp/node-libs.log
-      - name: Build APK
-        run: gradle --no-daemon assembleRelease 2>&1 | tee /tmp/build.log
+      - name: Build APK (test copy, with emulator libraries)
+        run: |
+          for t in 1 2 3 4; do
+            if gradle --no-daemon assembleRelease > /tmp/build.log 2>&1; then echo built; exit 0; fi
+            tail -30 /tmp/build.log; echo "retry $t (Maven can refuse for a while)"; sleep $((t*60))
+          done
+          exit 1
       - name: Sign a test copy (throw-away key)
         run: |
           set -e
@@ -48,6 +53,15 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 3072
           script: bash tools/emu_test.sh
+      - name: Build release APK (phones only - arm64 + arm32)
+        if: always()
+        run: |
+          cp app/build/outputs/apk/release/app-release-unsigned.apk /tmp/test-unsigned.apk 2>/dev/null || true
+          for t in 1 2 3; do
+            if gradle --no-daemon assembleRelease -Pabis=arm64-v8a,armeabi-v7a > /tmp/build2.log 2>&1; then echo built; exit 0; fi
+            tail -20 /tmp/build2.log; sleep $((t*60))
+          done
+          exit 1
       - name: Publish to branch apk-out
         if: always()
         run: |
@@ -55,6 +69,8 @@ jobs:
           cp app/build/outputs/apk/release/app-release-unsigned.apk /tmp/out/FoodDeskPro-unsigned.apk 2>/dev/null || echo "no apk" > /tmp/out/NO-APK.txt
           cp /tmp/node-libs.log /tmp/out/ 2>/dev/null || true
           tail -400 /tmp/build.log > /tmp/out/build-log.txt 2>/dev/null || true
+          tail -100 /tmp/build2.log > /tmp/out/build2-log.txt 2>/dev/null || true
+          ls -la app/build/outputs/apk/release/ > /tmp/out/apk-files.txt 2>&1 || true
           echo "${GITHUB_SHA}" > /tmp/out/source.txt
           cd /tmp/out
           git init -q -b apk-out
