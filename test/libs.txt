@@ -1,0 +1,13 @@
+total 24104
+drwxr-xr-x 2 system system        0 2026-12-17 05:43 .
+drwxr-xr-x 2 system system        0 2026-12-17 05:43 ..
+-r-xr-xr-x 2 system system  1390752 2026-12-17 05:43 libc++_shared.so
+-r-xr-xr-x 2 system system   263600 2026-12-17 05:43 libcares.so
+-r-xr-xr-x 2 system system  5623616 2026-12-17 05:43 libcrypto_4.so
+-r-xr-xr-x 2 system system 46252280 2026-12-17 05:43 libfdnode.so
+-r-xr-xr-x 2 system system 33559760 2026-12-17 05:43 libicudata_79.so
+-r-xr-xr-x 2 system system  3264200 2026-12-17 05:43 libicui18n_79.so
+-r-xr-xr-x 2 system system  2002928 2026-12-17 05:43 libicuuc_79.so
+-r-xr-xr-x 2 system system  1273288 2026-12-17 05:43 libsqlite3.so
+-r-xr-xr-x 2 system system  1014960 2026-12-17 05:43 libssl_4.so
+-r-xr-xr-x 2 system system    82824 2026-12-17 05:43 libz_1.so

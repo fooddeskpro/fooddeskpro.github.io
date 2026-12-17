@@ -1,0 +1,68 @@
+node package: nodejs-lts 24.24.0-1
+  + c-ares 1.34.9
+  + ca-certificates 1:2026.12.03
+  + libc++ 30
+  + libicu 79.1
+  + libsqlite 3.55.0
+  + nodejs-lts 24.24.0-1
+  + openssl 1:4.1.1
+  + openssl3 3.6.5
+  + resolv-conf 1.3-1
+  + zlib 1.4
+  libfdnode.so                   45376 KB  <- bin/node
+  libz_1.so                         72 KB  <- lib/libz.so.1.4
+  libcares.so                      257 KB  <- lib/libcares.so
+  libsqlite3.so                   1218 KB  <- lib/libsqlite3.so.3.55.0
+  libcrypto_4.so                  5140 KB  <- lib/libcrypto.so.4
+  libssl_4.so                      968 KB  <- lib/libssl.so.4
+  libicui18n_79.so                3295 KB  <- lib/libicui18n.so.79.1
+  libicuuc_79.so                  2020 KB  <- lib/libicuuc.so.79.1
+  libc++_shared.so                1390 KB  <- lib/libc++_shared.so
+  libicudata_79.so               32773 KB  <- lib/libicudata.so.79.1
+node package: nodejs-lts 24.24.0-1
+  + c-ares 1.34.9
+  + ca-certificates 1:2026.12.03
+  + libc++ 30
+  + libicu 79.1
+  + libsqlite 3.55.0
+  + nodejs-lts 24.24.0-1
+  + openssl 1:4.1.1
+  + openssl3 3.6.5
+  + resolv-conf 1.3-1
+  + zlib 1.4
+  libfdnode.so                   32277 KB  <- bin/node
+  libz_1.so                         54 KB  <- lib/libz.so.1.4
+  libcares.so                      157 KB  <- lib/libcares.so
+  libsqlite3.so                    833 KB  <- lib/libsqlite3.so.3.55.0
+  libcrypto_4.so                  2765 KB  <- lib/libcrypto.so.4
+  libssl_4.so                      637 KB  <- lib/libssl.so.4
+  libicui18n_79.so                2243 KB  <- lib/libicui18n.so.79.1
+  libicuuc_79.so                  1413 KB  <- lib/libicuuc.so.79.1
+  libc++_shared.so                 971 KB  <- lib/libc++_shared.so
+  libicudata_79.so               32772 KB  <- lib/libicudata.so.79.1
+node package: nodejs-lts 24.24.0-1
+  + c-ares 1.34.9
+  + ca-certificates 1:2026.12.03
+  + libc++ 30
+  + libicu 79.1
+  + libsqlite 3.55.0
+  + nodejs-lts 24.24.0-1
+  + openssl 1:4.1.1
+  + openssl3 3.6.5
+  + resolv-conf 1.3-1
+  + zlib 1.4
+  libfdnode.so                   45168 KB  <- bin/node
+  libz_1.so                         80 KB  <- lib/libz.so.1.4
+  libcares.so                      257 KB  <- lib/libcares.so
+  libsqlite3.so                   1243 KB  <- lib/libsqlite3.so.3.55.0
+  libcrypto_4.so                  5491 KB  <- lib/libcrypto.so.4
+  libssl_4.so                      991 KB  <- lib/libssl.so.4
+  libicui18n_79.so                3187 KB  <- lib/libicui18n.so.79.1
+  libicuuc_79.so                  1955 KB  <- lib/libicuuc.so.79.1
+  libc++_shared.so                1358 KB  <- lib/libc++_shared.so
+  libicudata_79.so               32773 KB  <- lib/libicudata.so.79.1
+91M	app/src/main/jniLibs/arm64-v8a
+73M	app/src/main/jniLibs/armeabi-v7a
+91M	app/src/main/jniLibs/x86_64
+188K	app/src/main/assets/cert.pem
+13M	app/src/main/assets/fooddesk.cjs

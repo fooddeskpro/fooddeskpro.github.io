@@ -1,0 +1,74 @@
+12-17 05:43:00.500     0     0 I init    : starting service 'exec 1 (/system/bin/linkerconfig --target /linkerconfig/bootstrap)'...
+12-17 05:43:00.503     0     0 I init    : SVC_EXEC service 'exec 1 (/system/bin/linkerconfig --target /linkerconfig/bootstrap)' pid 135 (uid 0 gid 0+0 context default) started; waiting...
+12-17 05:43:00.509     0     0 I         : linkerconfig (135) used greatest stack depth: 11976 bytes left
+12-17 05:43:00.509     0     0 I init    : Service 'exec 1 (/system/bin/linkerconfig --target /linkerconfig/bootstrap)' (pid 135) exited with status 0 waiting took 0.006000 seconds
+12-17 05:43:00.514     0     0 I init    : Sending signal 9 to service 'exec 1 (/system/bin/linkerconfig --target /linkerconfig/bootstrap)' (pid 135) process group...
+12-17 05:43:01.311     0     0 I init    : linkerconfig generated /linkerconfig with mounted APEX modules info
+12-17 05:43:04.461     0     0 I init    : linkerconfig generated /linkerconfig with mounted APEX modules info
+12-17 05:43:11.759   495   495 I system_server: WaitForGcToComplete blocked Explicit on ClassLinker for 37.229ms
+12-17 05:43:17.918  1159  1159 I .gms.persisten: Waiting for a blocking GC ClassLinker
+12-17 05:43:17.923  1159  1159 I .gms.persisten: WaitForGcToComplete blocked ClassLinker on ClassLinker for 5.474ms
+12-17 05:43:22.948  1930  2040 I android.youtub: Waiting for a blocking GC ClassLinker
+12-17 05:43:23.335  1930  2040 I android.youtub: WaitForGcToComplete blocked ClassLinker on ClassLinker for 386.345ms
+12-17 05:43:26.139  1419  1474 I putmethod.lati: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 3.181s
+12-17 05:43:27.778  1654  1654 I MediaProvider: Invalidating LocalCallingIdentity cache for package pk.wsnex.fooddesk. Reason: package android.intent.action.PACKAGE_ADDED
+12-17 05:43:27.778  1679  1679 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 (has extras) }
+12-17 05:43:27.789   692   692 D AvrcpMediaPlayerList: Name of package changed: pk.wsnex.fooddesk
+12-17 05:43:28.012   495   835 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=pk.wsnex.fooddesk/.MainActivity (has extras)} from uid 2000
+12-17 05:43:28.177   495   536 I ActivityManager: Start proc 2941:pk.wsnex.fooddesk/u0a167 for pre-top-activity {pk.wsnex.fooddesk/pk.wsnex.fooddesk.MainActivity}
+12-17 05:43:28.370  2941  2941 I TetheringManager: registerTetheringEventCallback:pk.wsnex.fooddesk
+12-17 05:43:28.479   495  2169 I ActivityTaskManager: START u0 {act=android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS dat=package:pk.wsnex.fooddesk cmp=com.android.settings/.fuelgauge.RequestIgnoreBatteryOptimizations} from uid 10167
+12-17 05:43:28.595   495  2169 E JobScheduler.Background: App pk.wsnex.fooddesk became active but still in NEVER bucket
+12-17 05:43:28.755  2941  2941 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/pk.wsnex.fooddesk/cache/WebView/Crashpad: No such file or directory (2)
+12-17 05:43:28.769   495   536 I ActivityManager: Start proc 3003:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {pk.wsnex.fooddesk/org.chromium.content.app.SandboxedProcessService0:0}
+12-17 05:43:28.827   495  1735 D ConnectivityService: requestNetwork for uid/pid:10167/2941 NetworkRequest [ TRACK_DEFAULT id=27, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ]
+12-17 05:43:28.828   495   643 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=27, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ] with score 60 and providerId 3
+12-17 05:43:28.828   495   643 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=27, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ] with score 60 and providerId 3
+12-17 05:43:28.828  1045  1045 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=27, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ] with score 60 and providerId 3
+12-17 05:43:28.858   495  1735 D ConnectivityService: requestNetwork for uid/pid:10167/2941 NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ]
+12-17 05:43:28.859   495   643 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ] with score 60 and providerId 3
+12-17 05:43:28.859   495   643 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ] with score 60 and providerId 3
+12-17 05:43:28.859  1045  1045 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ] with score 60 and providerId 3
+12-17 05:43:28.989   495   529 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{b86bd7a u0 pk.wsnex.fooddesk/.MainActivity t9}
+12-17 05:43:28.989   495   529 W ActivityTaskManager: Activity pause timeout for ActivityRecord{b86bd7a u0 pk.wsnex.fooddesk/.MainActivity t9}
+12-17 05:43:30.161  2941  2972 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=7484d56f-e528-480d-b853-a9cae5d8a0a7, tags={ pk.wsnex.fooddesk.NoticeWorker } ]
+12-17 05:43:30.174   495   495 D NotificationService: 0|pk.wsnex.fooddesk|1|null|10167: granting content://settings/system/notification_sound
+12-17 05:43:30.174   495   495 D NotificationService: 0|pk.wsnex.fooddesk|1|null|10167: granting content://settings/system/notification_sound
+12-17 05:43:30.186   713   713 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|pk.wsnex.fooddesk|1|null|10167
+12-17 05:43:30.186   713   713 D InterruptionStateProvider: No heads up: unimportant notification: 0|pk.wsnex.fooddesk|1|null|10167
+12-17 05:43:30.210   495  1282 E JobScheduler.Background: App pk.wsnex.fooddesk became active but still in NEVER bucket
+12-17 05:43:30.212   495   647 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=27, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: pk.wsnex.fooddesk] ] (release request)
+12-17 05:43:30.586  2941  3069 I FDNode  : FoodDesk server started
+12-17 05:43:32.128   495  2169 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-17 05:43:32.128   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-17 05:43:32.128   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-17 05:43:32.128   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-17 05:43:32.128   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-17 05:43:32.128   495   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-17 05:43:33.061   495   526 E JobScheduler.Background: App pk.wsnex.fooddesk became active but still in NEVER bucket
+12-17 05:43:33.412  1921  2337 E ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.o: errorCode: 13, engine: 2
+12-17 05:43:33.412  1921  2337 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.o: errorCode: 13, engine: 2
+12-17 05:43:33.483  1159  3113 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-17 05:43:33.484  1159  2803 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-17 05:43:33.501  1379  1619 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:pk.wsnex.fooddesk flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-17 05:43:33.504  1379  3288 I FontsPackageChangeOp: Package pk.wsnex.fooddesk has no metadata
+12-17 05:43:33.522  1379  1619 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://TNQrfbv6bsgNv_JBNZFlQcgssExjPEa1N6_1or12qL26qwLoRGO4MRzdHGKWrE_5UEp3EOwL_v_0ltzMYEDFdw==@pk.wsnex.fooddesk/ was not found. Marking affiliation data as stale...
+12-17 05:43:34.964   692   692 D AvrcpMediaPlayerList: Name of package changed: pk.wsnex.fooddesk
+12-17 05:43:35.021  2941  3430 D ProfileInstaller: Installing profile for pk.wsnex.fooddesk
+12-17 05:43:36.140  1159  2208 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:pk.wsnex.fooddesk flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-17 05:43:38.227   427  2931 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/pk.wsnex.fooddesk/11200/pk.wsnex.fooddesk.MainActivity/raw_traces/1797486218223199409.perfetto_trace.pb
+12-17 05:43:38.751   495   636 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=pk.wsnex.fooddesk/.MainActivity} from uid 2000
+12-17 05:43:40.668  3356  3377 I droid.apps.doc: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 1.043s
+12-17 05:43:41.320   495   526 E JobScheduler.Background: App pk.wsnex.fooddesk became active but still in NEVER bucket
+12-17 05:43:41.421  3522  3547 I gle.android.im: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 16.342ms
+12-17 05:43:42.684  3641  3693 I .apps.messagin: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 24.488ms
+12-17 05:43:46.505  3937  3955 I droid.apps.map: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 27.315ms
+12-17 05:43:46.896   495   620 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=pk.wsnex.fooddesk/.MainActivity} from uid 2000
+12-17 05:43:50.721   495  1292 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=pk.wsnex.fooddesk/.MainActivity} from uid 2000
+12-17 05:43:50.881   495   534 D ArtManagerInternalImpl: /data/misc/iorapd/pk.wsnex.fooddesk/11200/pk.wsnex.fooddesk.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-17 05:43:50.900   495   534 I ActivityTaskManager: Displayed pk.wsnex.fooddesk/.MainActivity: +157ms
+12-17 05:43:51.430  4213  4234 I s.youtube.musi: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 364.242ms
+12-17 05:43:51.965  4366  4390 I droid.deskcloc: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 21.762ms
+12-17 05:43:52.594  4416  4435 I ogle.android.g: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 20.322ms
+12-17 05:44:00.329  5244  5262 I s.youtube.musi: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 42.931ms
+12-17 05:44:01.964  5395  5414 I droid.apps.doc: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 38.724ms
