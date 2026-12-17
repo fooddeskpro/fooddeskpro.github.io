@@ -68,6 +68,14 @@ class Store(ctx: Context) {
             return id
         }
 
-    val configured: Boolean get() = lan != null || pair != null
+    /** This phone runs FoodDesk itself (the shop's server). */
+    var serverMode: Boolean
+        get() = p.getBoolean("server_mode", false)
+        set(v) { p.edit().putBoolean("server_mode", v).apply() }
+    var askedBattery: Boolean
+        get() = p.getBoolean("asked_battery", false)
+        set(v) { p.edit().putBoolean("asked_battery", v).apply() }
+
+    val configured: Boolean get() = serverMode || lan != null || pair != null
     fun clear() { p.edit().remove("lan").remove("pair").remove("cookie").remove("last_notice").apply() }
 }

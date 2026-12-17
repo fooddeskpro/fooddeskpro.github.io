@@ -44,7 +44,7 @@ object Net {
         activeLan?.let { if (now < lanOkUntil) return it }
         if (now < lanBadUntil) return null
         for (u in candidates()) if (probe(u, 1200)) { activeLan = u; lanOkUntil = now + 20000; return u }
-        activeLan = null; lanBadUntil = now + 15000
+        activeLan = null; lanBadUntil = now + if (store.serverMode) 1500 else 15000
         return null
     }
     private fun lanFailed() { activeLan = null; lanOkUntil = 0; lanBadUntil = SystemClock.elapsedRealtime() + 8000 }
@@ -119,7 +119,17 @@ object Net {
         }.start()
     }
 
-    private fun failed(path: String, msg: String): Resp =
+    private fun failed(path: String, msg0: String): Resp {
+        if (store.serverMode && !path.startsWith("/api/")) {
+            val last = NodeService.lastLine.replace("<", "&lt;").take(160)
+            return Resp.html(503, """<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="2"><title>FoodDesk</title>
+<style>body{font-family:sans-serif;background:#0f1722;color:#e8edf3;padding:28px;line-height:1.5}h2{color:#f5b82e;margin:0 0 8px}small{color:#7c8a9c}</style></head>
+<body><h2>FoodDesk Pro shuru ho raha hai…</h2><p>Pehli dafa 20–40 second lag sakte hain.</p><small>$last</small><p><a style="color:#9fc7ff" href="fdapp://setup">Settings</a></p></body></html>""")
+        }
+        val msg = if (store.serverMode) "FoodDesk abhi shuru ho raha hai – thori der mein dobara koshish karein" else msg0
+        return failedPage(path, msg)
+    }
+    private fun failedPage(path: String, msg: String): Resp =
         if (path.startsWith("/api/")) Resp.json(503, JSONObject().put("error", msg))
         else Resp.html(503, """<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoodDesk</title>
 <style>body{font-family:sans-serif;background:#0f1722;color:#e8edf3;padding:28px;line-height:1.5}h2{color:#f5b82e;margin:0 0 8px}a,button{display:inline-block;margin:10px 8px 0 0;padding:11px 16px;border-radius:9px;border:0;font-size:15px;text-decoration:none}

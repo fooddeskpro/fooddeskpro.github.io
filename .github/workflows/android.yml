@@ -8,35 +8,56 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.10.2' }
-      - name: Build APK
-        run: gradle --no-daemon assembleRelease 2>&1 | tee /tmp/build.log
-      - name: Publish APK to branch apk-out
+      - name: Node.js for Android (Termux build)
         run: |
           set -e
-          APK=app/build/outputs/apk/release/app-release-unsigned.apk
-          ls -la $APK
-          mkdir -p /tmp/out && cp $APK /tmp/out/FoodDeskPro-unsigned.apk
-          sha256sum /tmp/out/FoodDeskPro-unsigned.apk > /tmp/out/SHA256SUMS
+          pip install pyelftools
+          for a in aarch64 arm x86_64; do python3 tools/termux_node.py $a app/src/main/jniLibs app/src/main/assets 2>&1 | tee -a /tmp/node-libs.log; done
+          cp server/fooddesk.cjs app/src/main/assets/fooddesk.cjs
+          du -sh app/src/main/jniLibs/* app/src/main/assets/* | tee -a /tmp/node-libs.log
+      - name: Build APK
+        run: gradle --no-daemon assembleRelease 2>&1 | tee /tmp/build.log
+      - name: Sign a test copy (throw-away key)
+        run: |
+          set -e
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore /tmp/test.jks -storepass testtest -keypass testtest -alias t -keyalg RSA -keysize 2048 -validity 100 -dname CN=test
+          $BT/zipalign -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk /tmp/aligned.apk
+          $BT/apksigner sign --ks /tmp/test.jks --ks-pass pass:testtest --out /tmp/test.apk /tmp/aligned.apk
+          ls -la /tmp/test.apk app/build/outputs/apk/release/
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test on an emulator
+        continue-on-error: true
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 3072
+          script: bash tools/emu_test.sh
+      - name: Publish to branch apk-out
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          cp app/build/outputs/apk/release/app-release-unsigned.apk /tmp/out/FoodDeskPro-unsigned.apk 2>/dev/null || echo "no apk" > /tmp/out/NO-APK.txt
+          cp /tmp/node-libs.log /tmp/out/ 2>/dev/null || true
+          tail -400 /tmp/build.log > /tmp/out/build-log.txt 2>/dev/null || true
           echo "${GITHUB_SHA}" > /tmp/out/source.txt
           cd /tmp/out
           git init -q -b apk-out
           git config user.name "fooddesk-build"; git config user.email "build@fooddeskpro.github.io"
-          git add . && git commit -qm "APK from ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-out
-      - name: Build log on failure
-        if: failure()
-        run: |
-          mkdir -p /tmp/fail && cd /tmp/fail
-          echo "failed ${GITHUB_SHA}" > failed.txt
-          cp -r $GITHUB_WORKSPACE/app/build/reports . 2>/dev/null || true
-          tail -300 /tmp/build.log > build-log.txt 2>/dev/null || true
-          git init -q -b apk-out
-          git config user.name "fooddesk-build"; git config user.email "build@fooddeskpro.github.io"
-          git add . && git commit -qm "build failed ${GITHUB_SHA}"
+          git add -A && git commit -qm "build ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-out

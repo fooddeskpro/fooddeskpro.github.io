@@ -49,6 +49,8 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
         }
         NoticeWorker.schedule(applicationContext)
+        if (!store.configured && intent?.getStringExtra("fd_mode") == "server") { startServerMode(); return }
+        if (store.serverMode) NodeService.start(applicationContext)
         if (!handleLink(intent) && !store.configured) showSetup() else if (web == null) startApp()
     }
 
@@ -66,6 +68,21 @@ class MainActivity : Activity() {
         store.pair = p
         Toast.makeText(this, "${p.name} se jur gaya", Toast.LENGTH_SHORT).show()
         return true
+    }
+
+    /** This phone becomes the shop's server (alone, or the main of P2P branches). */
+    private fun startServerMode() {
+        store.serverMode = true
+        store.lan = "http://127.0.0.1:${NodeService.PORT}"
+        NodeService.start(applicationContext)
+        if (!store.askedBattery && Build.VERSION.SDK_INT >= 23) {
+            store.askedBattery = true
+            try {
+                val pm = getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+                if (!pm.isIgnoringBatteryOptimizations(packageName)) startActivity(Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
+            } catch (e: Exception) { }
+        }
+        startApp()
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -92,7 +109,23 @@ class MainActivity : Activity() {
         box.addView(label("FoodDesk Pro", 26f, true, "#f5b82e"))
         box.addView(label("Shop ke PC se jorein. Login aur rights wahi hain jo PC par.", 14f, false, "#9fb0c3"))
 
-        box.addView(label("Dukaan ke Wi-Fi par", 17f, true))
+        box.addView(label("Ye phone hi dukaan ka server", 17f, true))
+        box.addView(label("PC ki zaroorat nahi: FoodDesk isi phone par chalega – akeli dukaan, ya P2P mein main (doosri branches is se juri). Doosre phones aur PC isi Wi-Fi par is phone se jur sakte hain. 7 din muft, phir key.", 13f, false, "#9fb0c3"))
+        val srvBtn = button(if (store.serverMode) "Server chal raha hai – kholein" else "Is phone par FoodDesk chalayein", true)
+        box.addView(srvBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+        srvBtn.setOnClickListener { startServerMode() }
+        if (store.serverMode) {
+            val off = button("Server band karein (sirf doosre PC se jorna hai)", false)
+            box.addView(off, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6) })
+            off.setOnClickListener {
+                store.serverMode = false; store.lan = null
+                NodeService.stop(applicationContext)
+                Toast.makeText(this, "Server band. Data phone mein mehfooz hai – dobara chalane par wapas.", Toast.LENGTH_LONG).show()
+                showSetup()
+            }
+        }
+
+        box.addView(label("Ya: dukaan ke Wi-Fi par PC se jorein", 17f, true).apply { setPadding(0, dp(26), 0, dp(4)) })
         box.addView(label("PC par Admin → Mobile app mein likha address:", 13f, false, "#9fb0c3"))
         val lanIn = input("http://192.168.1.10:8765")
         store.lan?.let { lanIn.setText(it) }

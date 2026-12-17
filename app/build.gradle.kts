@@ -11,8 +11,8 @@ android {
         applicationId = "pk.wsnex.fooddesk"
         minSdk = 24
         targetSdk = 34
-        versionCode = 11100
-        versionName = "1.11.0"
+        versionCode = 11200
+        versionName = "1.12.0"
     }
 
     buildTypes {
@@ -20,6 +20,14 @@ android {
             isMinifyEnabled = false
             // signed afterwards with the private key kept off GitHub
         }
+    }
+    packaging {
+        // the FoodDesk server (Node.js) runs as a program, so its files must be unpacked on the phone
+        jniLibs { useLegacyPackaging = true; keepDebugSymbols += "**/*.so" }
+    }
+    defaultConfig {
+        val abis = (project.findProperty("abis") as String?) ?: "arm64-v8a,armeabi-v7a,x86_64"
+        ndk { abiFilters += abis.split(",") }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
