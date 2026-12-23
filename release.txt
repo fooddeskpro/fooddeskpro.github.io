@@ -1,0 +1,2 @@
+VERSION="1.12.1"
+TITLE="FoodDesk Pro 1.12.1 - taala-band program, phone server"
