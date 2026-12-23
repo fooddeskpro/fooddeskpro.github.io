@@ -1,12 +1,12 @@
 {
  "app": "fooddesk-pro",
- "version": "1.12.0",
- "file": "FoodDeskPro-1.12.0.exe",
- "size": 107022848,
- "sha256": "e4fe4962d754ccdc7405d9e05b422a45112c47360121b13b7b25d66ac66c3055",
+ "version": "1.12.1",
+ "file": "FoodDeskPro-1.12.1.exe",
+ "size": 96547328,
+ "sha256": "c765ad84457dea8d0f5a79e53e9cbca1a6cbf37e232624572971243f34cc963d",
  "paid": false,
- "notes": "Munafa (mahine ka hisaab), products ki tasveer aur tarteeb, light mode, WhatsApp report/alerts, stock len-den + godam, Android app, 7 din trial",
- "released": "2026-12-16",
- "sig": "dCe2mbtbueKstWugh_eFxC3iZWd2VQEtIWtcntPdDMfmkyatsOwZeYylg5BFM24bqikuXSEeozki1HrbRJ6OBQ",
- "download": "https://github.com/fooddeskpro/fooddeskpro.github.io/releases/download/v1.12.0/FoodDeskPro.exe"
+ "notes": "Program taala-band (encrypted): EXE aur app mein parhne wala code nahi. Android: phone khud server, battery / Autostart / SIM data / internet ki haalat ek screen par.",
+ "released": "2026-12-23",
+ "sig": "_nc1WLZbQbHqo5O6kv5Eg5ThI6tPiFRbzoFjqZ8QIVr1BNzd7I-28N9zuC0WUtXLL-gkit-ETSb0yOo4W0E6AQ",
+ "download": "https://github.com/fooddeskpro/fooddeskpro.github.io/releases/download/v1.12.1/FoodDeskPro.exe"
 }
