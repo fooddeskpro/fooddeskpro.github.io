@@ -11,8 +11,8 @@ android {
         applicationId = "pk.wsnex.fooddesk"
         minSdk = 24
         targetSdk = 34
-        versionCode = 11210
-        versionName = "1.12.1"
+        versionCode = 11300
+        versionName = "1.13.0"
     }
 
     buildTypes {

@@ -287,6 +287,7 @@ class MainActivity : Activity() {
         w.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
+            setGeolocationEnabled(true)
             databaseEnabled = true
             cacheMode = WebSettings.LOAD_DEFAULT
             mediaPlaybackRequiresUserGesture = false
@@ -303,6 +304,10 @@ class MainActivity : Activity() {
             override fun onPageFinished(view: WebView, url: String) { CookieManager.getInstance().flush() }
         }
         w.webChromeClient = object : WebChromeClient() {
+            override fun onGeolocationPermissionsShowPrompt(origin: String, callback: android.webkit.GeolocationPermissions.Callback) {
+                // only our own local page (the FoodDesk screens) may ask
+                callback.invoke(origin, origin.startsWith("http://127.0.0.1") || origin.startsWith("http://localhost"), false)
+            }
             override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
                 fileCb?.onReceiveValue(null)
                 fileCb = cb
